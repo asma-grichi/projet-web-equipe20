@@ -546,200 +546,243 @@
   
   
   /*----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
-  /* -----------------------------------------------------------------------CALENDRIER ---------------------------------------------------------------------------------------------------------------*/
-  
-  .intro {
+  /* -----------------------------------------------------------------------CALENDRIER ---------------------------------------------------------------------------------------------------------------*/ 
+
+/* COULEURS DU CALENDRIER */
+.calendar-page {
+    --cal-lavande: #EDE4FF;
+    --cal-pastel: #D8C5FA;
+    --cal-violet: #A987E8;
+    --cal-fonce: #58349A;
+    --cal-texte: #2B1E40;
+    --cal-gris: #5D5370;
+    --cal-ombre: 0 4px 12px rgba(88, 52, 154, 0.12);
+
+    background-color: #FAF8FF;
+    color: var(--cal-texte);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* INTRODUCTION */
+.calendar-page .intro {
     text-align: center;
     padding: 45px 20px 30px;
-  }
-  
-  .intro h1 {
-    color: var(--violet-fonce);
+}
+
+.calendar-page .intro h1 {
+    color: var(--cal-fonce);
     font-size: 30px;
     margin-bottom: 10px;
-  }
-  
-  .intro p {
-    color: var(--texte-gris);
-  }
-  
-  
-  /* FILTERS */
-  
-  .filters {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    padding: 20px;
-  }
-  
-  .filter {
+}
+
+.calendar-page .intro p {
+    color: var(--cal-gris);
+    font-size: 14px;
+}
+
+/* FILTRES */
+.calendar-page .filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.calendar-page .filter {
+    width: 100%;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 7px;
-  }
-  
-  .filter label {
+    gap: 8px;
+}
+
+.calendar-page .filter label {
     font-size: 13px;
     font-weight: 600;
-  }
-  
-  .filter select {
-    padding: 11px 15px;
-    border: 1px solid var(--violet-pastel);
-    border-radius: 8px;
+    color: var(--cal-texte);
+}
+
+.calendar-page .filter select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 12px 15px;
+    border: 1px solid var(--cal-pastel);
+    border-radius: 10px;
     background-color: white;
-    color: var(--texte);
-    font-family: inherit;
-    min-width: 190px;
-  }
-  
-  /* CALENDAR */
-  
-  .calendar-container {
+    color: var(--cal-texte);
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    transition: 0.3s;
+}
+
+.calendar-page .filter select:hover {
+    border-color: var(--cal-violet);
+    background-color: #FAF8FF;
+}
+
+.calendar-page .filter select:focus {
+    border-color: var(--cal-fonce);
+    box-shadow: 0 0 0 3px rgba(88, 52, 154, 0.12);
+}
+
+/* CONTENEUR DU CALENDRIER */
+.calendar-page .calendar-container {
     background-color: white;
     max-width: 1000px;
+    width: 90%;
     margin: 25px auto;
     padding: 25px;
     border-radius: 15px;
-    box-shadow: var(--ombre);
-  }
-  
-  .calendar-header {
+    box-shadow: var(--cal-ombre);
+}
+
+/* ENTETE DU CALENDRIER */
+.calendar-page .calendar-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     margin-bottom: 25px;
-  }
-  
-  .calendar-header h2 {
-    color: var(--violet-fonce);
+}
+
+.calendar-page .calendar-header h2 {
+    color: var(--cal-fonce);
     font-size: 22px;
-  }
-  
-  .calendar-header button {
-    background-color: var(--violet-fonce);
+}
+
+.calendar-page .calendar-header button {
+    background-color: var(--cal-fonce);
     color: white;
     border: none;
     padding: 10px 16px;
     border-radius: 8px;
     cursor: pointer;
     font-size: 16px;
-  }
-  
-  .calendar-header button:hover {
-    background-color: var(--violet-doux);
-  }
-  
-  .calendar {
+    transition: 0.3s;
+}
+
+.calendar-page .calendar-header button:hover {
+    background-color: var(--cal-violet);
+}
+
+/* TABLEAU DU CALENDRIER */
+.calendar-page .calendar {
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
-  }
-  
-  .calendar th {
-    background-color: var(--lavande-claire);
-    color: var(--violet-fonce);
+}
+
+.calendar-page .calendar th {
+    background-color: var(--cal-lavande);
+    color: var(--cal-fonce);
     padding: 13px 5px;
     font-size: 13px;
-  }
-  
-  .calendar td {
+}
+
+.calendar-page .calendar td {
     height: 85px;
     border: 1px solid #EEE7F8;
     padding: 8px;
     vertical-align: top;
     cursor: pointer;
     transition: 0.2s;
-  }
-  
-  .calendar td:hover {
-    background-color: var(--lavande-claire);
-  }
-  
-  .calendar td.selected {
-    background-color: var(--violet-pastel);
-    border: 2px solid var(--violet-fonce);
-  }
-  
-  .calendar td.empty {
+}
+
+.calendar-page .calendar td:hover {
+    background-color: var(--cal-lavande);
+}
+
+.calendar-page .calendar td.selected {
+    background-color: var(--cal-pastel);
+    border: 2px solid var(--cal-fonce);
+}
+
+.calendar-page .calendar td.empty {
     background-color: #FAF8FF;
     cursor: default;
-  }
-  
-  .day-number {
+}
+
+.calendar-page .calendar td.empty:hover {
+    background-color: #FAF8FF;
+}
+
+.calendar-page .day-number {
     font-weight: 600;
-  }
-  
-  .event-dot {
+}
+
+.calendar-page .event-dot {
     display: block;
     width: 7px;
     height: 7px;
-    background-color: var(--violet-fonce);
+    background-color: var(--cal-fonce);
     border-radius: 50%;
     margin-top: 8px;
-  }
-  
-  /* EVENTS */
-  
-  .events-section {
+}
+
+/* SECTION DES EVENEMENTS */
+.calendar-page .events-section {
     max-width: 1000px;
+    width: 90%;
     margin: 40px auto;
     padding: 20px;
-  }
-  
-  .events-section h2 {
-    color: var(--violet-fonce);
+}
+
+.calendar-page .events-section h2 {
+    color: var(--cal-fonce);
     margin-bottom: 20px;
-  }
-  
-  .events-list {
+}
+
+.calendar-page .events-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 20px;
-  }
-  
-  .event-card {
+}
+
+.calendar-page .event-card {
     background-color: white;
     padding: 22px;
     border-radius: 12px;
-    box-shadow: var(--ombre);
-    border-left: 5px solid var(--violet-doux);
+    box-shadow: var(--cal-ombre);
+    border-left: 5px solid var(--cal-violet);
     transition: 0.3s;
-  }
-  
-  .event-card:hover {
+}
+
+.calendar-page .event-card:hover {
     transform: translateY(-4px);
-  }
-  
-  .event-card h3 {
-    color: var(--violet-fonce);
+}
+
+.calendar-page .event-card h3 {
+    color: var(--cal-fonce);
     margin-bottom: 12px;
-  }
-  
-  .event-card p {
-    color: var(--texte-gris);
+}
+
+.calendar-page .event-card p {
+    color: var(--cal-gris);
     font-size: 13px;
     margin-bottom: 8px;
-  }
-  
-  .category {
+}
+
+.calendar-page .category {
     display: inline-block;
-    background-color: var(--lavande-claire);
-    color: var(--violet-fonce);
+    background-color: var(--cal-lavande);
+    color: var(--cal-fonce);
     padding: 5px 12px;
     border-radius: 20px;
     font-size: 12px;
     margin-top: 8px;
-  }
-  
-  
-  /* RESERVATION BUTTON */
-  
-  .btn-reserver {
+}
+
+/* BOUTON RESERVER */
+.calendar-page .btn-reserver {
     display: inline-block;
-    background-color: var(--violet-fonce);
+    background-color: var(--cal-fonce);
     color: white;
     padding: 10px 18px;
     border-radius: 8px;
@@ -748,59 +791,79 @@
     font-weight: 600;
     margin-top: 15px;
     transition: 0.3s;
-  }
-  
-  .btn-reserver:hover {
-    background-color: var(--violet-doux);
+}
+
+.calendar-page .btn-reserver:hover {
+    background-color: var(--cal-violet);
     transform: translateY(-2px);
-  }
-  
-  /* RESPONSIVE */
-  
-  @media screen and (max-width: 700px) {
-  
-    header {
-        justify-content: center;
+}
+
+/* RESPONSIVE - TABLETTES */
+@media screen and (max-width: 900px) {
+    .calendar-page .filters {
+        gap: 15px;
+        width: 95%;
     }
-  
-    nav {
-        justify-content: center;
+
+    .calendar-page .filter select {
+        font-size: 12px;
+        padding: 11px 8px;
     }
-  
-    .intro h1 {
+}
+
+/* RESPONSIVE - TELEPHONES */
+@media screen and (max-width: 700px) {
+
+    .calendar-page .intro h1 {
         font-size: 23px;
     }
-  
-    .calendar-container {
-        margin: 15px;
+
+    .calendar-page .filters {
+        grid-template-columns: 1fr;
+        width: 90%;
+        gap: 15px;
+    }
+
+    .calendar-page .filter select {
+        width: 100%;
+        font-size: 14px;
+        padding: 12px 15px;
+    }
+
+    .calendar-page .calendar-container {
+        width: 95%;
+        margin: 15px auto;
         padding: 10px;
         overflow-x: auto;
     }
-  
-    .calendar td {
+
+    .calendar-page .calendar {
+        min-width: 500px;
+    }
+
+    .calendar-page .calendar td {
         height: 65px;
         padding: 4px;
         font-size: 12px;
     }
-  
-    .calendar th {
+
+    .calendar-page .calendar th {
         font-size: 11px;
         padding: 8px 2px;
     }
-  
-    .calendar-header h2 {
+
+    .calendar-page .calendar-header h2 {
         font-size: 17px;
     }
-  
-    .filters {
-        flex-direction: column;
-        align-items: center;
+
+    .calendar-page .events-section {
+        width: 95%;
+        margin: 20px auto;
+        padding: 15px;
     }
-  
-    .filter select {
-        width: 250px;
-    }
-  }
+}
+
+
   /*-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
   /*-----------------------------------------------------------------------------------------galerie--------------------------------------------------------------------------------*/
   
@@ -1130,4 +1193,3 @@
   
   }
   /*----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
-  
